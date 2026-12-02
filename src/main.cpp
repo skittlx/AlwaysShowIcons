@@ -11,14 +11,24 @@ class $modify(AlwaysShowIconsPauseLayer, PauseLayer) {
             return;
         }
 
-        // Keep the known-working clickable sprite while we correct its artwork separately.
-        auto icon = CCSprite::createWithSpriteFrameName("player_1_001.png");
-        if (!icon) {
-            log::warn("AlwaysShowIcons: could not load the cube icon sprite");
+        // Build the cube from the game's actual body and secondary-layer frames.
+        auto icon = CCSprite::createWithSpriteFrameName("player_001.png");
+        auto detail = CCSprite::createWithSpriteFrameName("player_2_001.png");
+
+        if (!icon || !detail) {
+            log::warn("AlwaysShowIcons: could not load the cube sprite frames");
             return;
         }
 
-        icon->setScale(0.65f);
+        icon->setColor({255, 220, 0});
+        icon->setScale(0.85f);
+
+        detail->setColor({255, 255, 255});
+        detail->setPosition({
+            icon->getContentSize().width / 2.f,
+            icon->getContentSize().height / 2.f
+        });
+        icon->addChild(detail, 1);
 
         auto item = CCMenuItemSpriteExtra::create(
             icon,

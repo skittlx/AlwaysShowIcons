@@ -5,7 +5,7 @@
   },
   "id": "skittlx.alwaysshowicons",
   "name": "AlwaysShowIcons",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "developer": "skittlx",
   "description": "Adds an always-visible Icon Kit shortcut to the in-level pause menu."
 }

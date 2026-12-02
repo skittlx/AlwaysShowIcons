@@ -11,15 +11,13 @@ class $modify(AlwaysShowIconsPauseLayer, PauseLayer) {
             return;
         }
 
-        // Use the game's full player-icon renderer so both cube layers load.
-        auto icon = SimplePlayer::create(1);
+        // Keep the known-working clickable sprite while we correct its artwork separately.
+        auto icon = CCSprite::createWithSpriteFrameName("player_1_001.png");
         if (!icon) {
-            log::warn("AlwaysShowIcons: could not create the cube icon");
+            log::warn("AlwaysShowIcons: could not load the cube icon sprite");
             return;
         }
 
-        icon->setColor({255, 220, 0});
-        icon->setSecondColor({255, 255, 255});
         icon->setScale(0.65f);
 
         auto item = CCMenuItemSpriteExtra::create(
